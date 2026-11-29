@@ -16,7 +16,11 @@ func main() {
 		log.Fatal("Failed to initialize logger:", err)
 	}
 
-	defer logger.Close()
+	defer func() {
+		if closeErr := logger.Close(); closeErr != nil {
+			log.Printf("Failed to close logger: %v", closeErr)
+		}
+	}()
 
 	logger.Info("Starting server")
 
@@ -27,7 +31,11 @@ func main() {
 		logger.Fatalf("Failed to initialize database: %v", err)
 	}
 
-	defer sqliteDB.Close()
+	defer func() {
+		if closeErr := sqliteDB.Close(); closeErr != nil {
+			logger.Error("Failed to close database: %v", closeErr)
+		}
+	}()
 
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)

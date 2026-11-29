@@ -40,7 +40,7 @@ func NewSqliteClient(dbPath string, logger *logging.Logger) (*Sqlite, error) {
 	defer cancel()
 
 	if _, err := db.ExecContext(ctx, "PRAGMA foreign_keys = ON;"); err != nil {
-		db.Close()
+		_ = db.Close()
 		logger.Errorf("Failed to enable foreign keys: %v", err)
 		return nil, fmt.Errorf("failed to enable foreign keys: %w", err)
 	}
@@ -48,7 +48,7 @@ func NewSqliteClient(dbPath string, logger *logging.Logger) (*Sqlite, error) {
 	logger.Debug("PRAGMA foreign_keys = ON applied")
 
 	if _, err := db.ExecContext(ctx, "PRAGMA journal_mode = WAL;"); err != nil {
-		db.Close()
+		_ = db.Close()
 		logger.Errorf("Failed to set WAL mode: %v", err)
 		return nil, fmt.Errorf("failed to set WAL mode: %w", err)
 	}
@@ -56,7 +56,7 @@ func NewSqliteClient(dbPath string, logger *logging.Logger) (*Sqlite, error) {
 	logger.Debug("PRAGMA journal_mode = WAL applied")
 
 	if err := db.PingContext(ctx); err != nil {
-		db.Close()
+		_ = db.Close()
 		logger.Errorf("Failed to ping database: %v", err)
 		return nil, fmt.Errorf("failed to ping database: %w", err)
 	}

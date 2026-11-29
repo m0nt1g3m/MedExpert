@@ -78,7 +78,7 @@ func (l *Logger) Close() error {
 	var syncErr, closeErr error
 
 	if l.SugaredLogger != nil {
-		syncErr = l.SugaredLogger.Sync()
+		syncErr = l.Sync()
 	}
 
 	if l.file != nil {

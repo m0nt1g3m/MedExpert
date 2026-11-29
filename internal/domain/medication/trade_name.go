@@ -20,7 +20,7 @@ type TradeName struct {
 var (
 	ErrTradeNameEmpty        = errors.New("trade name cannot be empty")
 	ErrTradeNameTooLong      = errors.New("trade name longer than 255 characters")
-	ErrTradeNameOnlyDigits   = errors.New("trade name cannot consist solely of numbers and symbols.")
+	ErrTradeNameOnlyDigits   = errors.New("trade name cannot consist solely of numbers and symbols")
 	ErrTradeNameLatinInvalid = errors.New("latin name contains invalid characters")
 	ErrTradeNameLatinTooLong = errors.New("latin name longer than 255 characters")
 	ErrInvalidID             = errors.New("invalid ID")
