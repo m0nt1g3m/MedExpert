@@ -1,0 +1,34 @@
+version: '3'
+
+vars:
+  MIGRATIONS_PATH: './migrations'
+  DB_PATH: './db'
+  DATABASE_URL: 'sqlite://{{.DB_PATH}}/medexpert.db'
+
+tasks:
+  create_migration:
+    desc: "Create a new migration file (Usage: task create_migration -- name_of_migration)"
+    cmds:
+      - mkdir -p {{.MIGRATIONS_PATH}}
+      - migrate create -ext=sql -dir={{.MIGRATIONS_PATH}} -seq {{.CLI_ARGS}}
+
+  migrate_up:
+    desc: "Run all pending migrations or N steps (Usage: task migrate_up -- 1)"
+    cmds:
+      - mkdir -p {{.MIGRATIONS_PATH}}
+      - mkdir -p {{.DB_PATH}}
+      - migrate -path={{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL}}" -verbose up {{.CLI_ARGS}}
+  
+  migrate_down:
+    desc: "Rollback migrations down N steps (Usage: task migrate_down -- 1)"
+    cmds:
+      - mkdir -p {{.MIGRATIONS_PATH}}
+      - mkdir -p {{.DB_PATH}}
+      - migrate -path={{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL}}" -verbose down {{.CLI_ARGS}}
+
+  force_migrate:
+    desc: "Force migration version (Usage: task force_migrate -- 1)"
+    cmds:
+      - mkdir -p {{.MIGRATIONS_PATH}}
+      - mkdir -p {{.DB_PATH}}
+      - migrate -path={{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL}}" force {{.CLI_ARGS}}
