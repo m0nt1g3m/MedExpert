@@ -6,11 +6,6 @@ vars:
   DATABASE_URL: 'sqlite://{{.DB_PATH}}/medexpert.db'
 
 tasks:
-  update-submodules:
-    desc: "Updates all Git submodules recursively to their latest remote commits and merges changes."
-    cmds:
-      - git submodule update --remote --merge --recursive
-
   create_migration:
     desc: "Create a new migration file (Usage: task create_migration -- name_of_migration)"
     cmds:
