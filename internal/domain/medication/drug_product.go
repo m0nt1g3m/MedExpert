@@ -22,8 +22,7 @@ type DrugProduct struct {
 }
 
 var (
-	ErrInvalidID            = errors.New("id is invalid")
-	ErrIDAlreadInstalled    = errors.New("is is already installed")
+	ErrIDAlreadInstalled    = errors.New("id is already set")
 	ErrTradeNameIDRequired  = errors.New("trade_name_id is required")
 	ErrDosageFormIDRequired = errors.New("dosage_form_id is required")
 )
@@ -42,6 +41,8 @@ func NewDrugProduct(
 		return nil, ErrDosageFormIDRequired
 	}
 
+	now := time.Now()
+
 	return &DrugProduct{
 		tradeNameID:       tradeNameID,
 		dosageFormID:      dosageFormID,
@@ -53,8 +54,8 @@ func NewDrugProduct(
 		minAgeMonths:      minAgeMonths,
 		maxAgeYears:       maxAgeYears,
 		notes:             notes,
-		createdAt:         time.Now(),
-		updatedAt:         time.Now(),
+		createdAt:         now,
+		updatedAt:         now,
 	}, nil
 }
 
