@@ -9,7 +9,7 @@ COPY . .
 
 RUN CGP_ENABLED=0 GOOS=linux go build -o /MedExpert ./cmd/app/main.go
 
-FROM debian:12-slim
+FROM debian:13-slim
 
 WORKDIR /
 
