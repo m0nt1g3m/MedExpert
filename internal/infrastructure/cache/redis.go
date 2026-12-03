@@ -40,7 +40,7 @@ func NewRedisClient(host string, port string, logger *logging.Logger) (*RedisCli
 }
 
 func (client *RedisClient) CloseClient() {
-	err := client.Client.Close()
+	err := client.Close()
 	if err != nil {
 		client.logger.Errorw("close redis client", "err", err)
 		return
