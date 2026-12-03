@@ -1,4 +1,4 @@
-FROM golang:1.26-bookworm AS builder
+FROM golang:1.27-bookworm AS builder
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ COPY . .
 
 RUN CGP_ENABLED=0 GOOS=linux go build -o /MedExpert ./cmd/app/main.go
 
-FROM debian:12-slim
+FROM debian:13-slim
 
 WORKDIR /
 
